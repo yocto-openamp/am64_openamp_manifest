@@ -2,7 +2,7 @@
 <!--
 am64_openamp manifest.
 
-Based on upstream/BSP-Yocto-Ampliphy-AM64x-PD25.2.0.xml, an unchanged copy of
+Based on upstream/BSP-Yocto-Ampliphy-AM64x-PD26.1.0.xml, an unchanged copy of
 git://git.phytec.de/phy2octo, branch am64x. Diff against it when upgrading the BSP.
 
 Changes against upstream:
@@ -13,38 +13,48 @@ PHYTEC's tools/init reads the <phytec> element (release_uid, build_container) an
 creates bblayers.conf from the projects below, so meta-productxy is added automatically.
 -->
 <manifest>
-	<phytec pdn="PD25.2.0" release_uid="BSP-Yocto-Ampliphy-AM64x-PD25.2.0" soc="AM64x" supported_builds="
-    phyboard-electra-am64xx-1/phytec-container-image/ampliphy,
+	<phytec pdn="PD26.1.0" release_uid="BSP-Yocto-Ampliphy-AM64x-PD26.1.0" soc="AM64x" supported_builds="
     phyboard-electra-am64xx-2/-c populate_sdk phytec-container-image/ampliphy,
     phyboard-electra-am64xx-2/phytec-container-image/ampliphy,
-    phyboard-electra-am64xx-2/phytec-headless-bundle/ampliphy-rauc,
     phyboard-electra-am64xx-2/phytec-headless-image/ampliphy-linux-mainline,
-    phyboard-electra-am64xx-2/phytec-headless-image/ampliphy-rauc,
     phyboard-electra-am64xx-2/phytec-headless-image/ampliphy-rt,
+    phyboard-electra-am64xx-2/phytec-headless-image phytec-headless-bundle/ampliphy-rauc,
     phyboard-electra-am64xx-3/phytec-headless-image/ampliphy,
-    phyboard-electra-am64xx-3/phytec-securiphy-bundle/securiphy,
-    phyboard-electra-am64xx-3/phytec-securiphy-image/securiphy
-  " bspextension="Ampliphy" build_container="phybuilder/yocto-ubuntu-22.04:phy5" />
+    phyboard-electra-am64xx-3/phytec-provisioning-image/securiphy-provisioning,
+    phyboard-electra-am64xx-3/phytec-securiphy-image phytec-securiphy-bundle/securiphy
+  " bspextension="Ampliphy" build_container="phybuilder/yocto-ubuntu-26.04:phy1" />
 
   <remote name="yocto" fetch="https://git.yoctoproject.org" />
-	<remote name="github.oe" fetch="https://github.com/openembedded" />
 	<remote name="git.phytec" fetch="git://git.phytec.de" />
 	<remote name="ssh.phytec" fetch="ssh://git@git.phytec.de" />
-	<remote name="github" fetch="https://github.com" />
+	<remote name="github.betafive" fetch="https://github.com/betafive" />
+	<remote name="github.oe" fetch="https://github.com/openembedded" />
+	<remote name="github.rauc" fetch="https://github.com/rauc" />
+	<remote name="github.yocto" fetch="https://github.com/yoctoproject" />
 	<remote name="yocto-openamp" fetch="." />
 
-	<default revision="scarthgap" remote="git.phytec" sync-j="8" />
+	<default revision="wrynose" remote="git.phytec" sync-j="8" />
 
-	<project name="meta-phytec" path="sources/meta-phytec" revision="refs/tags/BSP-Yocto-Ampliphy-AM64x-PD25.2.0">
+	<project name="meta-phytec" path="sources/meta-phytec" revision="refs/tags/BSP-Yocto-Ampliphy-AM64x-PD26.1.0">
 		<copyfile dest="tools/init" src="scripts/init" />
 	</project>
-	<project name="meta-ampliphy" path="sources/meta-ampliphy" revision="refs/tags/BSP-Yocto-Ampliphy-AM64x-PD25.2.0" />
-	<project name="poky" remote="yocto" path="sources/poky" revision="6400741e0c11d1620a5ebe394d24deec295236f9">
+	<project name="meta-ampliphy" path="sources/meta-ampliphy" revision="refs/tags/BSP-Yocto-Ampliphy-AM64x-PD26.1.0" />
+
+	<project name="openembedded-core" path="sources/oe-core" remote="github.oe" revision="cc4695f65beb6e5069fbecc16475fa5a27c768e9">
 		<ignorebaselayer />
 		<sublayer path="meta" />
+	</project>
+
+	<project name="bitbake" path="sources/oe-core/bitbake" remote="github.oe" revision="84a8d046593840df460c1312365031c817eb8918">
+		<ignorebaselayer />
+	</project>
+
+	<project name="meta-yocto" path="sources/meta-yocto" remote="yocto" revision="ddeeba423ff0565b8f1192f16072b5993d5ea6a0">
+		<ignorebaselayer />
 		<sublayer path="meta-poky" />
 	</project>
-	<project name="meta-openembedded" path="sources/meta-openembedded" remote="github.oe" revision="c29a18fa39ede952f3f6108ec007c1906e2d9a0d">
+
+	<project name="meta-openembedded" path="sources/meta-openembedded" remote="github.oe" revision="47d7dbdd10890bbd429bc0cccbe14435c37e5af1">
 		<ignorebaselayer />
 		<sublayer path="meta-oe" />
 		<sublayer path="meta-networking" />
@@ -54,24 +64,24 @@ creates bblayers.conf from the projects below, so meta-productxy is added automa
 		<sublayer path="meta-filesystems" />
 		<sublayer path="meta-perl" />
 	</project>
-	<project name="rauc/meta-rauc" path="sources/meta-rauc" remote="github" revision="a0f4a8b9986954239850b9d4256c003c91e6b931" />
-	<project name="meta-arm" path="sources/meta-arm" remote="yocto" revision="0f1e7bf92c89759f0ab74cfa5be4ee47b092ad46">
+	<project name="meta-rauc" path="sources/meta-rauc" remote="github.rauc" revision="38da0e5866a953e664001ba90b5edad68d68cd5d" />
+	<project name="meta-arm" path="sources/meta-arm" remote="yocto" revision="673e8d7c5dcd14de58092eb73e6ecc5eee5c1735">
 		<ignorebaselayer />
 		<sublayer path="meta-arm" />
 		<sublayer path="meta-arm-toolchain" />
 	</project>
-	<project name="meta-ti" path="sources/meta-ti" remote="yocto" revision="refs/tags/11.01.12">
+	<project name="meta-ti" path="sources/meta-ti" remote="yocto" revision="refs/tags/12.01.00.05">
 		<ignorebaselayer />
 		<sublayer path="meta-ti-bsp" />
 		<sublayer path="meta-ti-extras" />
 	</project>
-	<project name="meta-virtualization" path="sources/meta-virtualization" remote="yocto" revision="af1db2042caf8021d767dce1b26c08b59b96f3d1" />
-	<project name="betafive/meta-linux-mainline" path="sources/meta-linux-mainline" remote="github" revision="ac0c173d903dbe8ff2dbcecbd5813659dc3916a0" />
-	<project name="meta-security" path="sources/meta-security" remote="yocto" revision="bc865c5276c2ab4031229916e8d7c20148dfbac3">
+	<project name="meta-virtualization" path="sources/meta-virtualization" remote="yocto" revision="a07bf78dab0d46099a7e6ca8b2aadb07535efc13" />
+	<project name="meta-linux-mainline" path="sources/meta-linux-mainline" remote="github.betafive" revision="002503770a0ab467654964db757808c9d6dc3646" />
+	<project name="meta-security" path="sources/meta-security" remote="yocto" revision="2703974d5e2d61b221dffa302c2e059a522adbf3">
 		<ignorebaselayer />
 		<sublayer path="meta-tpm" />
 	</project>
 
 	<!-- yocto-openamp -->
-	<project name="am64_openamp_productxy" path="sources/meta-productxy" remote="yocto-openamp" revision="29063f22078a7540590f1121dbca041d9898e660" />
+	<project name="am64_openamp_productxy" path="sources/meta-productxy" remote="yocto-openamp" revision="9d5e6f89618ce0dc09eb42c4ef6933213160cd18" />
 </manifest>

@@ -5,9 +5,9 @@ Documentation: https://github.com/yocto-openamp/am64_openamp
 
 | File | Content |
 |---|---|
-| `default.xml` | The manifest: PHYTEC BSP-Yocto-Ampliphy-AM64x-PD25.2.0 plus `meta-productxy` |
-| `upstream/BSP-Yocto-Ampliphy-AM64x-PD25.2.0.xml` | Unchanged copy from `git://git.phytec.de/phy2octo`, branch `am64x` |
-| `releasenotes/BSP-Yocto-Ampliphy-AM64x-PD25.2.0` | PHYTEC release notes, `tools/init` copies them to `ReleaseNotes` |
+| `default.xml` | The manifest: PHYTEC BSP-Yocto-Ampliphy-AM64x-PD26.1.0 plus `meta-productxy` |
+| `upstream/BSP-Yocto-Ampliphy-AM64x-PD26.1.0.xml` | Unchanged copy from `git://git.phytec.de/phy2octo`, branch `am64x` |
+| `releasenotes/BSP-Yocto-Ampliphy-AM64x-PD26.1.0` | PHYTEC release notes, `tools/init` copies them to `ReleaseNotes` |
 
 ```bash
 repo init -u https://github.com/yocto-openamp/am64_openamp_manifest.git -b main \
